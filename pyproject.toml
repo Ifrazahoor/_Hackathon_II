@@ -1,0 +1,24 @@
+[project]
+name = "evolution-of-todo"
+version = "0.1.0"
+description = "A command-line todo application that evolves through multiple phases"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    {name = "Panaversity Hackathon Team", email = "team@panaversity.com"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+todo = "todo.main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

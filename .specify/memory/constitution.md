@@ -1,55 +1,66 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+SYNC IMPACT REPORT:
+Version change: N/A → 1.0.0
+Added sections: All principles and governance sections
+Modified principles: N/A (new constitution)
+Removed sections: N/A
+Templates requiring updates: ✅ plan-template.md, ✅ spec-template.md, ✅ tasks-template.md
+Follow-up TODOs: None
+-->
+# Todo Console Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Python-First Development
+All features must be implemented in Python 3.13+ with clean, readable code. Libraries must be self-contained, well-documented, and follow Python best practices. No external dependencies beyond standard library unless absolutely necessary.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI Interface
+The application must provide a command-line interface for all functionality. Input/output should follow standard CLI conventions: commands via arguments, text-based output to stdout/stderr, and support for both human-readable and JSON formats where appropriate.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First (NON-NEGOTIABLE)
+TDD is mandatory: Tests must be written before implementation code. All functionality requires unit tests that verify correct behavior. The Red-Green-Refactor cycle must be strictly enforced with comprehensive test coverage.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. In-Memory Data Management
+All data must be stored in-memory using Python data structures (lists, dictionaries). No external databases, file storage, or persistence mechanisms are allowed. Data exists only for the duration of the application session.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Minimal Feature Set
+Implement only the specified features: Add Task, Delete Task, Update Task, View Task List, Mark Task as Complete/Incomplete. No additional features, enhancements, or "nice-to-have" functionality is permitted.
 
-### [PRINCIPLE_6_NAME]
+### VI. Console User Experience
+Focus on clean, intuitive command-line interactions. Provide clear feedback for all operations, proper error handling, and helpful usage messages. The interface should be efficient for power users while remaining accessible to newcomers.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+Technology stack requirements:
+- Python 3.13+ only
+- Standard library modules only (no external packages)
+- Command-line interface using argparse or similar
+- In-memory data structures (list, dict)
+- Modular Python project structure
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Forbidden elements:
+- Databases (SQL, NoSQL, files)
+- Web frameworks (FastAPI, Flask, Django)
+- Cloud, Kubernetes, Docker
+- External APIs
+- Authentication
+- UI frameworks
+- Async systems or message queues
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All code must follow PEP 8 style guidelines with clean, readable implementation. 
+Code review requirements: All changes must be self-reviewed for compliance with constitution.
+Testing gates: All tests must pass before merging.
+No over-engineering: Implement the simplest solution that meets requirements.
+Clean, readable, minimal Python code is required.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for this project. 
+Amendments require explicit documentation and approval before implementation.
+All development must verify compliance with these principles.
+Complexity must be justified against the minimal feature set requirement.
+Use this constitution for runtime development guidance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-06-13 | **Last Amended**: 2025-12-30
